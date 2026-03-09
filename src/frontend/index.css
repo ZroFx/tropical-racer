@@ -1,0 +1,236 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Bricolage Grotesque - Display font */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque[opsz,wdth,wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Cabinet Grotesk - UI font */
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("/assets/fonts/CabinetGrotesk-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Outfit - body font */
+@font-face {
+  font-family: "Outfit";
+  src: url("/assets/fonts/Outfit[wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 1rem;
+
+    /* Tropical palette - dark-mode-first game UI */
+    --background: 0.12 0.025 285;
+    --foreground: 0.97 0.01 85;
+    --card: 0.16 0.04 285;
+    --card-foreground: 0.97 0.01 85;
+    --popover: 0.18 0.04 285;
+    --popover-foreground: 0.97 0.01 85;
+
+    /* Coral orange as primary */
+    --primary: 0.72 0.2 42;
+    --primary-foreground: 0.97 0 0;
+
+    /* Deep ocean teal as secondary */
+    --secondary: 0.28 0.06 225;
+    --secondary-foreground: 0.97 0.01 85;
+
+    --muted: 0.2 0.03 285;
+    --muted-foreground: 0.6 0.04 285;
+
+    /* Sunset pink as accent */
+    --accent: 0.72 0.2 0;
+    --accent-foreground: 0.97 0 0;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.3 0.05 285;
+    --input: 0.25 0.05 285;
+    --ring: 0.72 0.2 42;
+
+    --chart-1: 0.72 0.2 42;
+    --chart-2: 0.7 0.18 15;
+    --chart-3: 0.65 0.15 285;
+    --chart-4: 0.8 0.18 75;
+    --chart-5: 0.55 0.15 200;
+
+    --sidebar: 0.14 0.03 285;
+    --sidebar-foreground: 0.97 0.01 85;
+    --sidebar-primary: 0.72 0.2 42;
+    --sidebar-primary-foreground: 0.97 0 0;
+    --sidebar-accent: 0.2 0.04 285;
+    --sidebar-accent-foreground: 0.97 0.01 85;
+    --sidebar-border: 0.3 0.05 285;
+    --sidebar-ring: 0.72 0.2 42;
+
+    /* Custom tropical tokens */
+    --tropical-coral: 0.72 0.2 42;
+    --tropical-sunset: 0.7 0.2 20;
+    --tropical-pink: 0.72 0.18 355;
+    --tropical-purple: 0.32 0.12 285;
+    --tropical-teal: 0.55 0.18 200;
+    --tropical-sand: 0.85 0.12 85;
+    --tropical-gold: 0.82 0.17 75;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Outfit", "Cabinet Grotesk", sans-serif;
+    overflow: hidden;
+  }
+
+  html, body, #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+/* Game-specific styles */
+.game-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hud-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.hud-overlay > * {
+  pointer-events: auto;
+}
+
+/* Tropical button styles */
+.btn-tropical {
+  background: linear-gradient(135deg, oklch(0.72 0.2 42), oklch(0.7 0.2 20));
+  color: white;
+  border: none;
+  padding: 0.75rem 2rem;
+  border-radius: 999px;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 20px oklch(0.72 0.2 42 / 40%);
+  text-transform: uppercase;
+}
+
+.btn-tropical:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 30px oklch(0.72 0.2 42 / 60%);
+  background: linear-gradient(135deg, oklch(0.76 0.22 42), oklch(0.74 0.22 20));
+}
+
+.btn-tropical:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-ocean {
+  background: linear-gradient(135deg, oklch(0.4 0.14 225), oklch(0.35 0.12 265));
+  color: white;
+  border: 1px solid oklch(0.5 0.12 225 / 50%);
+  padding: 0.75rem 2rem;
+  border-radius: 999px;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 20px oklch(0.4 0.14 225 / 30%);
+  text-transform: uppercase;
+}
+
+.btn-ocean:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 30px oklch(0.4 0.14 225 / 50%);
+  background: linear-gradient(135deg, oklch(0.44 0.16 225), oklch(0.39 0.14 265));
+}
+
+.btn-ocean:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* HUD glass card */
+.hud-glass {
+  background: oklch(0.1 0.04 285 / 70%);
+  backdrop-filter: blur(12px);
+  border: 1px solid oklch(0.5 0.1 285 / 30%);
+  border-radius: 1rem;
+  padding: 0.5rem 1rem;
+  color: white;
+  font-family: "Bricolage Grotesque", sans-serif;
+}
+
+/* Speed number glow */
+.speed-glow {
+  text-shadow: 0 0 20px oklch(0.72 0.2 42 / 80%);
+  color: oklch(0.9 0.18 75);
+}
+
+/* Keybind button */
+.keybind-btn {
+  background: oklch(0.25 0.06 285);
+  border: 1px solid oklch(0.4 0.08 285);
+  color: oklch(0.85 0.12 75);
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.5rem;
+  font-family: "Outfit", monospace;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  min-width: 4rem;
+  text-align: center;
+}
+
+.keybind-btn:hover {
+  border-color: oklch(0.72 0.2 42);
+  background: oklch(0.3 0.08 285);
+  color: oklch(0.9 0.18 42);
+}
+
+.keybind-btn.listening {
+  border-color: oklch(0.72 0.2 42);
+  background: oklch(0.72 0.2 42 / 20%);
+  color: oklch(0.9 0.18 42);
+  animation: pulse-border 0.8s ease infinite;
+}
+
+@keyframes pulse-border {
+  0%, 100% { box-shadow: 0 0 0 0 oklch(0.72 0.2 42 / 40%); }
+  50% { box-shadow: 0 0 0 4px oklch(0.72 0.2 42 / 0%); }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: oklch(0.14 0.03 285); }
+::-webkit-scrollbar-thumb { background: oklch(0.35 0.08 285); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: oklch(0.72 0.2 42); }
